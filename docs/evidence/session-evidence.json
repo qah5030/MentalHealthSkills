@@ -1,0 +1,35 @@
+{
+  "database_api_match": true,
+  "sessions": [
+    {
+      "id": "dfdd171f-d2bf-4ffc-9fca-bd312d9b0735",
+      "demo_user_id": "fictional-demo",
+      "started_at": "2026-12-04T22:43:19.632Z",
+      "ended_at": "2026-12-04T22:43:25.886Z",
+      "active_ms": 278,
+      "paused_ms": 5976,
+      "status": "stopped",
+      "skill_version": "4-6-v1"
+    },
+    {
+      "id": "4d557fe4-50b8-4c8e-9cc4-2e36d0bebe31",
+      "demo_user_id": "fictional-demo",
+      "started_at": "2026-12-04T22:41:44.698Z",
+      "ended_at": "2026-12-04T22:42:44.699Z",
+      "active_ms": 60000,
+      "paused_ms": 0,
+      "status": "completed",
+      "skill_version": "4-6-v1"
+    },
+    {
+      "id": "bb99109f-4780-44d1-b5a3-f07f46651dc7",
+      "demo_user_id": "fictional-demo",
+      "started_at": "2026-12-04T22:40:44.519Z",
+      "ended_at": "2026-12-04T22:41:37.952Z",
+      "active_ms": 53001,
+      "paused_ms": 0,
+      "status": "interrupted",
+      "skill_version": "4-6-v1"
+    }
+  ]
+}

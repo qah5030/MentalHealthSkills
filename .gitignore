@@ -1,0 +1,7 @@
+backend/.venv/
+backend/.env
+**/__pycache__/
+frontend/node_modules/
+frontend/dist/
+data/*.sqlite3*
+.DS_Store

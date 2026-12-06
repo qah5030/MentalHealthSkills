@@ -1,0 +1,42 @@
+[
+  {
+    "request_id": "64402d3c-7842-4e2c-9911-96cf03233fd3",
+    "status": "succeeded",
+    "answer": "Session 4d557fe4-50b8-4c8e-9cc4-2e36d0bebe31 completed the full 60 seconds (60000 ms).",
+    "mode": "live",
+    "citations": [
+      "4d557fe4-50b8-4c8e-9cc4-2e36d0bebe31"
+    ],
+    "error_code": null,
+    "trace": {
+      "sql": "SELECT id, status, active_ms, started_at FROM sessions WHERE demo_user_id = :demo_user_id AND status = 'completed' ORDER BY started_at DESC LIMIT 5",
+      "record_ids": [
+        "4d557fe4-50b8-4c8e-9cc4-2e36d0bebe31"
+      ],
+      "scope": "Latest five completed fictional sessions"
+    },
+    "repeat": 1,
+    "conversation_id": "e1e22b96-92b6-4ef4-b0db-71057aaf08b6",
+    "elapsed_seconds": 4.71
+  },
+  {
+    "request_id": "449123c5-b642-4a7a-b2d0-4161096d1f2b",
+    "status": "succeeded",
+    "answer": "Session 4d557fe4-50b8-4c8e-9cc4-2e36d0bebe31 completed the full 60 seconds (active_ms 60000 = 60 seconds).",
+    "mode": "live",
+    "citations": [
+      "4d557fe4-50b8-4c8e-9cc4-2e36d0bebe31"
+    ],
+    "error_code": null,
+    "trace": {
+      "sql": "SELECT id, status, active_ms, started_at FROM sessions WHERE demo_user_id = :demo_user_id AND status = 'completed' ORDER BY started_at DESC LIMIT 5",
+      "record_ids": [
+        "4d557fe4-50b8-4c8e-9cc4-2e36d0bebe31"
+      ],
+      "scope": "Latest five completed fictional sessions"
+    },
+    "repeat": 2,
+    "conversation_id": "3f68d31f-8eae-450b-9239-dc49258cfe2f",
+    "elapsed_seconds": 7.4
+  }
+]

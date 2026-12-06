@@ -1,0 +1,12 @@
+{
+  "request_id": "b70696a1-8b13-4de7-88f6-f84703d3ffc4",
+  "status": "succeeded",
+  "answer": "Yes. The session with id 4d557fe4-50b8-4c8e-9cc4-2e36d0bebe31 lasted 60000 ms (60 seconds) and has status completed.",
+  "mode": "live",
+  "citations": [
+    "4d557fe4-50b8-4c8e-9cc4-2e36d0bebe31"
+  ],
+  "error_code": null,
+  "elapsed_seconds": 8.61,
+  "conversation_id": "b40a31bc-b8fb-4f3f-be86-3de4f926000c"
+}

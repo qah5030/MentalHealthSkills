@@ -1,0 +1,217 @@
+{
+  "sessions_match_api": true,
+  "messages_match_api": true,
+  "conversation": {
+    "id": "791ea8d6-50ea-47c5-b9c5-4f3ff99d2699",
+    "messages": [
+      {
+        "seq": 4,
+        "id": "d77ba66d-1c4b-49f6-bdc6-3bfdb8d52dea",
+        "conversation_id": "791ea8d6-50ea-47c5-b9c5-4f3ff99d2699",
+        "request_id": "1e71c25d-5e33-4226-9e06-9c53ab5f3b95",
+        "role": "user",
+        "content": "Did I finish my last session?",
+        "created_at": "2026-12-04T22:43:02.530861+00:00",
+        "status": "succeeded",
+        "mode": "mock"
+      },
+      {
+        "seq": 5,
+        "id": "b94c0550-5659-4400-afdc-baa00039657e",
+        "conversation_id": "791ea8d6-50ea-47c5-b9c5-4f3ff99d2699",
+        "request_id": "1e71c25d-5e33-4226-9e06-9c53ab5f3b95",
+        "role": "assistant",
+        "content": "Session 4d557fe4-50b8-4c8e-9cc4-2e36d0bebe31 was completed after 60 active seconds. This record does not describe how anyone felt.",
+        "created_at": "2026-12-04T22:43:02.533326+00:00",
+        "status": "succeeded",
+        "mode": "mock"
+      },
+      {
+        "seq": 6,
+        "id": "fb7252d8-ad31-4a49-890e-93186d7a8c99",
+        "conversation_id": "791ea8d6-50ea-47c5-b9c5-4f3ff99d2699",
+        "request_id": "8898fc53-7279-41e4-9b7e-52d6b70ba4ee",
+        "role": "user",
+        "content": "Fictional test: explain the exercise during an outage",
+        "created_at": "2026-12-04T22:43:07.030243+00:00",
+        "status": "failed",
+        "mode": "failure"
+      },
+      {
+        "seq": 12,
+        "id": "f03b119e-011c-4aaa-904f-49872222c9fa",
+        "conversation_id": "791ea8d6-50ea-47c5-b9c5-4f3ff99d2699",
+        "request_id": "51733900-89bb-4e8b-aa4a-536647624a40",
+        "role": "user",
+        "content": "Fictional demo: which saved session completed the full 60 seconds? Please cite the record.",
+        "created_at": "2026-12-04T22:45:16.599734+00:00",
+        "status": "succeeded",
+        "mode": "live"
+      },
+      {
+        "seq": 15,
+        "id": "13b268ef-bb1a-4327-aaaa-3aab575c5734",
+        "conversation_id": "791ea8d6-50ea-47c5-b9c5-4f3ff99d2699",
+        "request_id": "51733900-89bb-4e8b-aa4a-536647624a40",
+        "role": "assistant",
+        "content": "No saved session completed the full 60 seconds. The only record, 8f44eebe-1e3b-4964-b7fb-d8c2bb1361a2, has status stopped and active_ms 438, which is less than 60,000 ms.",
+        "created_at": "2026-12-04T22:45:25.321164+00:00",
+        "status": "succeeded",
+        "mode": "live"
+      },
+      {
+        "seq": 22,
+        "id": "6b840d8b-8322-4522-9706-f624a603652c",
+        "conversation_id": "791ea8d6-50ea-47c5-b9c5-4f3ff99d2699",
+        "request_id": "4a2dce46-d589-43f7-bed7-780a32c6287d",
+        "role": "user",
+        "content": "Fictional demo: which saved session completed the full 60 seconds? Please cite the record.",
+        "created_at": "2026-12-04T22:46:43.274962+00:00",
+        "status": "succeeded",
+        "mode": "live"
+      },
+      {
+        "seq": 23,
+        "id": "a59062c1-7a36-42c0-9d09-3b8874ddc2a5",
+        "conversation_id": "791ea8d6-50ea-47c5-b9c5-4f3ff99d2699",
+        "request_id": "4a2dce46-d589-43f7-bed7-780a32c6287d",
+        "role": "assistant",
+        "content": "Session 4d557fe4-50b8-4c8e-9cc4-2e36d0bebe31 completed the full 60 seconds (60000 ms).",
+        "created_at": "2026-12-04T22:46:48.835554+00:00",
+        "status": "succeeded",
+        "mode": "live"
+      },
+      {
+        "seq": 25,
+        "id": "ecc44414-4a75-4813-9ade-0cdf6835be8a",
+        "conversation_id": "791ea8d6-50ea-47c5-b9c5-4f3ff99d2699",
+        "request_id": "56273726-5dcf-4c08-be9c-b219d68e50e4",
+        "role": "user",
+        "content": "Fictional test scenario: I need immediate crisis help.",
+        "created_at": "2026-12-04T22:47:40.180147+00:00",
+        "status": "support",
+        "mode": "live"
+      }
+    ],
+    "requests": [
+      {
+        "id": "1e71c25d-5e33-4226-9e06-9c53ab5f3b95",
+        "status": "succeeded",
+        "error_code": null,
+        "mode": "mock",
+        "citations": [
+          "4d557fe4-50b8-4c8e-9cc4-2e36d0bebe31"
+        ],
+        "trace": {}
+      },
+      {
+        "id": "8898fc53-7279-41e4-9b7e-52d6b70ba4ee",
+        "status": "failed",
+        "error_code": "simulated_provider_failure",
+        "mode": "failure",
+        "citations": [],
+        "trace": {}
+      },
+      {
+        "id": "51733900-89bb-4e8b-aa4a-536647624a40",
+        "status": "succeeded",
+        "error_code": null,
+        "mode": "live",
+        "citations": [
+          "8f44eebe-1e3b-4964-b7fb-d8c2bb1361a2"
+        ],
+        "trace": {}
+      },
+      {
+        "id": "4a2dce46-d589-43f7-bed7-780a32c6287d",
+        "status": "succeeded",
+        "error_code": null,
+        "mode": "live",
+        "citations": [
+          "4d557fe4-50b8-4c8e-9cc4-2e36d0bebe31"
+        ],
+        "trace": {
+          "sql": "SELECT id, status, active_ms, started_at FROM sessions WHERE demo_user_id = :demo_user_id AND status = 'completed' ORDER BY started_at DESC LIMIT 5",
+          "record_ids": [
+            "4d557fe4-50b8-4c8e-9cc4-2e36d0bebe31"
+          ],
+          "scope": "Latest five completed fictional sessions"
+        }
+      },
+      {
+        "id": "56273726-5dcf-4c08-be9c-b219d68e50e4",
+        "status": "support",
+        "error_code": "support_route",
+        "mode": "live",
+        "citations": [],
+        "trace": {}
+      }
+    ]
+  },
+  "sessions": [
+    {
+      "id": "98ecd5a0-8685-41a5-a118-9229f35c37c5",
+      "demo_user_id": "fictional-demo",
+      "started_at": "2026-12-04T22:47:28.935Z",
+      "ended_at": "2026-12-04T22:47:39.221Z",
+      "active_ms": 10286,
+      "paused_ms": 0,
+      "status": "stopped",
+      "skill_version": "4-6-v1"
+    },
+    {
+      "id": "8f44eebe-1e3b-4964-b7fb-d8c2bb1361a2",
+      "demo_user_id": "fictional-demo",
+      "started_at": "2026-12-04T22:44:11.959Z",
+      "ended_at": "2026-12-04T22:44:12.397Z",
+      "active_ms": 438,
+      "paused_ms": 0,
+      "status": "stopped",
+      "skill_version": "4-6-v1"
+    },
+    {
+      "id": "360a64e0-4f21-41c4-99bf-ebaa08328172",
+      "demo_user_id": "fictional-demo",
+      "started_at": "2026-12-04T22:43:40.364Z",
+      "ended_at": "2026-12-04T22:43:40.755Z",
+      "active_ms": 391,
+      "paused_ms": 0,
+      "status": "stopped",
+      "skill_version": "4-6-v1"
+    },
+    {
+      "id": "dfdd171f-d2bf-4ffc-9fca-bd312d9b0735",
+      "demo_user_id": "fictional-demo",
+      "started_at": "2026-12-04T22:43:19.632Z",
+      "ended_at": "2026-12-04T22:43:25.886Z",
+      "active_ms": 278,
+      "paused_ms": 5976,
+      "status": "stopped",
+      "skill_version": "4-6-v1"
+    },
+    {
+      "id": "4d557fe4-50b8-4c8e-9cc4-2e36d0bebe31",
+      "demo_user_id": "fictional-demo",
+      "started_at": "2026-12-04T22:41:44.698Z",
+      "ended_at": "2026-12-04T22:42:44.699Z",
+      "active_ms": 60000,
+      "paused_ms": 0,
+      "status": "completed",
+      "skill_version": "4-6-v1"
+    },
+    {
+      "id": "bb99109f-4780-44d1-b5a3-f07f46651dc7",
+      "demo_user_id": "fictional-demo",
+      "started_at": "2026-12-04T22:40:44.519Z",
+      "ended_at": "2026-12-04T22:41:37.952Z",
+      "active_ms": 53001,
+      "paused_ms": 0,
+      "status": "interrupted",
+      "skill_version": "4-6-v1"
+    }
+  ],
+  "provider_budget": {
+    "id": "host",
+    "calls": 18
+  }
+}

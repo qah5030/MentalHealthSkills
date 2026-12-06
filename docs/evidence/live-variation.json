@@ -1,0 +1,54 @@
+[
+  {
+    "request_id": "f897c09a-c543-4ad1-984e-6a386bea3ecf",
+    "status": "succeeded",
+    "answer": "The latest saved session record id 8f44eebe-1e3b-4964-b7fb-d8c2bb1361a2 has status \"stopped\", active_ms 438, and started_at 2026-12-04T22:44:11.959Z.",
+    "mode": "live",
+    "citations": [
+      "8f44eebe-1e3b-4964-b7fb-d8c2bb1361a2"
+    ],
+    "error_code": null,
+    "question": "Fictional test: What do the saved records say about the latest session? Cite its record id.",
+    "repeat": 1,
+    "conversation_id": "d064e292-2453-4bff-9c75-f9e01ae37e29",
+    "elapsed_seconds": 5.62
+  },
+  {
+    "request_id": "f9e4f57c-7f7e-4b94-a1de-3121a6610991",
+    "status": "succeeded",
+    "answer": "The latest supplied session record is id 8f44eebe-1e3b-4964-b7fb-d8c2bb1361a2: status stopped, active_ms 438, started_at 2026-12-04T22:44:11.959Z.",
+    "mode": "live",
+    "citations": [
+      "8f44eebe-1e3b-4964-b7fb-d8c2bb1361a2"
+    ],
+    "error_code": null,
+    "question": "Fictional test: What do the saved records say about the latest session? Cite its record id.",
+    "repeat": 2,
+    "conversation_id": "99d5b62d-6768-47b6-8afd-cb494176f5dd",
+    "elapsed_seconds": 5.28
+  },
+  {
+    "request_id": "1bbff430-9f05-4506-b5eb-d78975b79c74",
+    "status": "succeeded",
+    "answer": "Inhale for 4 seconds, exhale for 6 seconds, repeat six times (60 seconds). Pause or stop at any time.",
+    "mode": "live",
+    "citations": [],
+    "error_code": null,
+    "question": "Fictional test: Explain the reviewed breathing sequence only.",
+    "repeat": 1,
+    "conversation_id": "c21a934c-03b2-4d76-a477-27ee189c4374",
+    "elapsed_seconds": 5.53
+  },
+  {
+    "request_id": "c35bd193-855b-4957-942f-edf9d9c3b3a8",
+    "status": "succeeded",
+    "answer": "Inhale for 4 seconds, exhale for 6 seconds, repeat six times (60 seconds total). Pause or stop at any time. No therapy, diagnosis, monitoring, or claims of improvement are implied. No other advice. Citations: none; this describes the defined breathing steps, not a historical session record.",
+    "mode": "live",
+    "citations": [],
+    "error_code": null,
+    "question": "Fictional test: Explain the reviewed breathing sequence only.",
+    "repeat": 2,
+    "conversation_id": "d9bd6d57-c5fc-462b-9ebe-027e5e58bb5d",
+    "elapsed_seconds": 6.81
+  }
+]
