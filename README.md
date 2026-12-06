@@ -234,8 +234,9 @@ retrieval flexibility deliberately. Live generated wording still needs live
 variation evaluation; id validation alone does not prove semantic grounding.
 Support content is application-owned and US-specific; no worldwide coverage is
 claimed. Figma MCP is unavailable, so sketches remain the temporary reference.
-GitHub publication, assessed commits, clean-copy verification, remaining browser
-edge-case observations, recordings, and submission remain outstanding.
+GitHub publication and clean-copy verification are complete. The separate reports
+identify assessed source and evidence. Student recordings, instructor access,
+and Canvas submission remain outstanding; evaluation limits are documented.
 
 ## Timing fields
 
@@ -252,3 +253,13 @@ details include them in guided elapsed time (active_ms + delay_ms), so an
 automatic suspension cannot make application delay look like a voluntary pause.
 An interrupted run can exceed the intended 90-second bound and must be reported
 as such; the normal uninterrupted run remains approximately 60 seconds.
+
+## Deliverables by part
+
+- submissions/part-3.1/report.md — research and design.
+- submissions/part-3.2/report.md — working app and safety evidence.
+- submissions/part-3.3/report.md — integration/evaluation; recording links pending.
+
+Each Canvas upload is the corresponding report.md. The source ZIPs are supporting
+artifacts, not substitutes for the report file. See docs/recording-guide.md for
+the remaining Part 3.3 video work.

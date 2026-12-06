@@ -1,0 +1,11 @@
+{
+  "source_commit": "995ebf603f20032e949794852df92722c71576d2",
+  "backend_tests": 17,
+  "frontend_tests": 5,
+  "build": "passed",
+  "credentials_copied": false,
+  "live_configured": false,
+  "fresh_database": true,
+  "separate_timing_roundtrip": "passed",
+  "http_smoke": "passed"
+}

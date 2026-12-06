@@ -121,15 +121,18 @@ prove that the retrieved subset answers the user's actual question.
    and failed transport save checks passed. No reply was invented after failure.
    Simulated disk exhaustion and multi-tab concurrency remain untested.
 
-## Remaining submission work
+## Submission status (updated December 5)
 
-No GitHub remote, assessed commit, Canvas upload, clean-checkout run, editable
-Figma capture, or student demo/process recording has been completed for this
-assignment. A process recording can show the real partial-retrieval failure,
-its saved evidence, query fix, and regression test. The student must explain the
-code and record their own narration. Do not describe mock checks or planned
-edge cases as live results. No real person in distress participated; no clinical
-effectiveness or real-world support suitability has been evaluated.
+Code and evidence are in the private qah5030/MentalHealthSkills repository.
+Assessed source: 995ebf603f20032e949794852df92722c71576d2. Clean-copy setup and
+checks passed (see clean-check.md). Separate reports are in submissions/part-3.1,
+part-3.2, and part-3.3. No Assignment 3 part has been uploaded to Canvas.
+
+The Part 3.3 finished-demo/process recording links are still outstanding.
+See recording-guide.md for the actual failure evidence and code explanation to
+include. Editable Figma capture was unavailable; the overview permits sketches
+and the SVG is the documented design artifact. Instructor access to this private
+repository has not been confirmed. No clinical effectiveness is claimed.
 
 ## Follow-up verification — 2026-12-05
 
@@ -148,3 +151,21 @@ through automation did not establish an actual browser-visibility change, so
 that action is not claimed as a passed hidden-tab test; the long-frame-gap unit
 test remains the evidence for conservative suspension. Actual OS sleep remains
 untested. No further live calls were needed for these checks.
+
+## Final timing and source checks — December 5
+
+The final source passed 17 backend tests and 5 frontend tests in the isolated
+clone, plus a production build and fresh-database real HTTP smoke. Setup timing
+is nullable for old records; no historical values were invented. A final browser
+stopped-session check displayed 0.2 seconds entry/setup, 0.3 seconds active,
+0.0 paused, and 0.0 application interruption; these are automated-run times,
+not estimates of a typical human interaction. See evidence/final-timing.png.
+The earlier uninterrupted six-round browser measurement remains 60.0 seconds;
+core 4/6 phase boundaries are unchanged and tested on the final source.
+
+Renderer gaps are now counted separately as delay_ms, and guided elapsed is
+active_ms + delay_ms. Long rendering interruptions can therefore exceed the
+intended 90-second bound and are reported honestly instead of being hidden in
+voluntary pause time. Long-gap suspension remains conservative; physical display
+frames and actual OS sleep have not been comprehensively instrumented. These
+limits are part of the evaluation, not a claim that every adverse case passed.

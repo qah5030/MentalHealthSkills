@@ -1,31 +1,28 @@
-# Current handoff — 2026-12-04
+# Current handoff — December 5, 2026
 
-Project: MentalHealthSkills (separate from QuikTrip), branch assignment3-prototype.
-Git initialized; all intended source files remain uncommitted. No remote URL.
-Developer approved paced breathing and the researched interface direction.
-Dependency installation and compatible audit updates were explicitly approved.
+User requested finishing the assignment and separate deliverable sets, and
+approved private qah5030/MentalHealthSkills. Repository was created and the
+feature branch is assignment3-prototype. Assessed source commit is
+995ebf603f20032e949794852df92722c71576d2; documentation/reports may follow it.
+No Canvas submission or student video exists for Assignment 3 yet.
 
-Running: backend process owned by session 93487 on 127.0.0.1:8001; frontend
-session 31246 on 127.0.0.1:5174. Verify current process/port state before reuse.
-The local ignored backend/.env contains the reused OpenRouter key and selected
-free model. Do not print it. Runtime data/app.sqlite3 contains fictional tests.
-Both are excluded by git check-ignore and excluded from source packages.
+App remains local: frontend 5174 (session 31246), backend 8001 (session 94493).
+Verify current process state before reuse. Temporary clean services were stopped.
+backend/.env and data/app.sqlite3 remain private and ignored; never print keys.
+Mock is the UI default. Existing local provider config supports the free model.
+Eighteen provider calls were reserved across nine live questions; no new live
+calls were needed for follow-up checks. Live and mock evidence are separate.
 
-Implemented: static-first six-round pacing, optional motion, fewer words,
-remember/reset settings, pause/stop, sticky independent crisis route, SQLite
-sessions/messages/requests/preferences, mock/failure/live modes, strict scoped
-read-only SQL retrieval, source ids/scope, and idempotent saves/requests.
+Completed: researched design and developer approval; working six-round 4/6
+skill; independent sticky support; pause/stop; transactional SQLite records;
+preferences; mock/failure/live RAG; corrected completed-session query scope;
+source ids/trace; separate setup, active, pause, and interruption times.
+Clean-copy verification passed: 17 backend + 5 frontend tests, build, advisory
+check, fresh-database HTTP smoke, and baseline browser operation. Working DB/API
+and selected browser states also verified. See docs/verification.md for limits.
 
-Checks: 16 backend tests + 4 frontend tests passed, real HTTP smoke passed,
-production build passed, npm audit zero findings. Full browser run measured
-60.0 active seconds; DB/API/UI and restart checks passed. Phone entry 375px
-passed. Live tests used 18 reserved calls. The partial-history retrieval failure
-was fixed and regression-checked twice live plus in browser. See docs/verification.md
-for precise results and untested cases; do not infer that all 20 scenarios have
-complete browser coverage.
-
-Next: user reviews running prototype. Finish remaining edge cases/clean-copy
-verification, choose supplied GitHub remote and commit/push only when requested,
-then produce accessible assessed links. Student demo/process recordings are
-required; use real saved failure evidence, not a staged fake failure. Figma MCP
-was unavailable; sketches remain temporary. No Assignment 3 part submitted.
+Deliverable reports are under submissions/part-3.1, part-3.2, part-3.3. User-facing
+copies and ZIPs are under Codex comp/outputs/assignment-3. Part 3.3 needs finished
+video links; use docs/recording-guide.md. Instructor access to the private repo
+must be confirmed using the instructor's verified GitHub identity. Do not invent
+one or silently change visibility. No editable Figma capture is claimed.

@@ -72,3 +72,10 @@ and requested separate deliverables for all three parts. The agent created and
 pushed the repository, verified an isolated clone with fresh dependencies and
 a fresh database, and added separate entry/setup timing with a persistence test.
 No student recording or Canvas submission is represented as completed.
+
+Final follow-up: setup and interruption timing were separated to satisfy the
+assignment's measurement boundary. Final source 995ebf6 passed 22 automated
+tests and clean-copy build/HTTP checks. Reports, evidence grouping and recording
+guide were agent-prepared. Recordings and the student's explanation/review are
+not represented as completed. No suitable writing references were returned by
+the connected writing-style search, so reports use plain, direct prose.
