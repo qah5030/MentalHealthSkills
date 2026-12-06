@@ -30,6 +30,7 @@ def initialize():
         ''')
         session_columns={r[1] for r in db.execute('PRAGMA table_info(sessions)')}
         if 'entry_ms' not in session_columns:db.execute('ALTER TABLE sessions ADD COLUMN entry_ms INTEGER')
+        if 'delay_ms' not in session_columns:db.execute('ALTER TABLE sessions ADD COLUMN delay_ms INTEGER NOT NULL DEFAULT 0')
         columns={r[1] for r in db.execute('PRAGMA table_info(requests)')}
         if 'trace' not in columns:db.execute("ALTER TABLE requests ADD COLUMN trace TEXT NOT NULL DEFAULT '{}'")
 

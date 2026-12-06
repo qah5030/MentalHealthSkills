@@ -7,14 +7,14 @@ export function cueAt(ms){
   return {phase:within<4000?'in':'out',seconds:Math.ceil(((within<4000?4000:10000)-within)/1000),round:Math.floor(elapsed/10000)+1}
 }
 export class Pacer{
-  constructor(){this.active=0;this.pausedMs=0;this.paused=false;this.done=false;this.last=null}
+  constructor(){this.active=0;this.pausedMs=0;this.delayMs=0;this.paused=false;this.done=false;this.last=null}
   tick(now){
     if(this.last===null){this.last=now;return}
     const delta=Math.max(0,now-this.last);this.last=now
     if(this.done)return
     if(this.paused){this.pausedMs+=delta;return}
     // A sleeping/throttled renderer must not skip unseen breathing instructions.
-    if(delta>1500){this.paused=true;this.pausedMs+=delta;return}
+    if(delta>1500){this.paused=true;this.delayMs+=delta;return}
     this.active+=delta
     if(this.active>=TOTAL_MS){this.done=true}
   }

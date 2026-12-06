@@ -246,3 +246,9 @@ It excludes server process startup and installation. Finish → Timing details
 shows entry and pauses without adding them to the guided sequence. Historical
 sessions recorded before instrumentation have a null entry_ms, not a fabricated
 zero. These measurements describe software runs, not typical human task time.
+
+Renderer interruptions are recorded as delay_ms, separately from pauses. Timing
+details include them in guided elapsed time (active_ms + delay_ms), so an
+automatic suspension cannot make application delay look like a voluntary pause.
+An interrupted run can exceed the intended 90-second bound and must be reported
+as such; the normal uninterrupted run remains approximately 60 seconds.

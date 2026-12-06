@@ -19,7 +19,7 @@ function scopeFor(msg){return requests.value.find(r=>r.id===msg.request_id)?.tra
 function date(t){return t?new Date(t).toLocaleString():'—'}
 function focusHeading(){nextTick(()=>document.querySelector('main h1')?.focus())}
 function navigate(to){navigationVersion++;screen.value=to;if(to==='home')entryBegan=performance.now();error.value='';focusHeading();if(to==='history')loadHistory();if(to==='chat')loadMessages()}
-function record(status){return {id:session.value.id,entry_ms:session.value.entry_ms??null,started_at:session.value.started_at,ended_at:status==='running'?null:new Date().toISOString(),active_ms:Math.round(pacer.active),paused_ms:Math.round(pacer.pausedMs),status}}
+function record(status){return {id:session.value.id,entry_ms:session.value.entry_ms??null,delay_ms:Math.round(pacer.delayMs),started_at:session.value.started_at,ended_at:status==='running'?null:new Date().toISOString(),active_ms:Math.round(pacer.active),paused_ms:Math.round(pacer.pausedMs),status}}
 function storeRecovery(){if(session.value&&pacer)localStorage.setItem('skills-running',JSON.stringify(record('running')))}
 function save(payload){
  saveStatus.value='Saving…';saveError.value=''
@@ -138,7 +138,7 @@ onUnmounted(()=>{cancelAnimationFrame(frame);document.removeEventListener('visib
  <section v-else-if="screen==='finish'" class="narrow finish">
   <div class="eyebrow">{{session.status==='completed'?'SIX ROUNDS':'YOUR CHOICE'}}</div>
   <h1 tabindex="-1">{{session.status==='completed'?'Sequence finished.':'You stopped.'}}</h1>
-  <p class="lead">{{(active/1000).toFixed(1)}} seconds active.</p><details v-if="session.entry_ms!=null"><summary>Timing details</summary><p class="muted">Entry/setup: {{(session.entry_ms/1000).toFixed(1)}} seconds, outside the exercise. Includes optional reading and choices.</p><p class="muted">Chosen pauses: {{(session.paused_ms/1000).toFixed(1)}} seconds, outside active time.</p></details><p class="muted">You can stay here, return, or start another round.</p>
+  <p class="lead">{{(active/1000).toFixed(1)}} seconds active.</p><details v-if="session.entry_ms!=null"><summary>Timing details</summary><p class="muted">Entry/setup: {{(session.entry_ms/1000).toFixed(1)}} seconds, outside the exercise. Includes optional reading and choices.</p><p class="muted">Pauses: {{(session.paused_ms/1000).toFixed(1)}} seconds, outside active time.</p><p class="muted">Application interruption: {{(session.delay_ms/1000).toFixed(1)}} seconds. Guided elapsed (active plus interruption): {{((active+session.delay_ms)/1000).toFixed(1)}} seconds.</p></details><p class="muted">You can stay here, return, or start another round.</p>
   <p role="status" :class="{'error':saveError}">{{saveStatus}}</p><p v-if="saveError" class="error">{{saveError}} <button class="text-button" @click="retrySave">Retry save</button></p>
   <div class="row"><button class="primary" @click="navigate('home')">Return to start</button><button class="secondary" @click="start">Repeat</button></div><button class="text-button" @click="navigate('history')">View local history →</button>
  </section>

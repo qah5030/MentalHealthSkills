@@ -48,7 +48,7 @@ def save_session(body):
             # Running state can transition once to a terminal state; terminal retries must match.
             if old['status']!='running' and any(old[k]!=v for k,v in values.items()):fail('session_id_conflict',409)
             if old['started_at']!=values['started_at']:fail('session_id_conflict',409)
-            db.execute('UPDATE sessions SET ended_at=?,active_ms=?,paused_ms=?,status=?,entry_ms=? WHERE id=?',(values['ended_at'],values['active_ms'],values['paused_ms'],values['status'],values['entry_ms'],values['id']))
+            db.execute('UPDATE sessions SET ended_at=?,active_ms=?,paused_ms=?,status=?,entry_ms=?,delay_ms=? WHERE id=?',(values['ended_at'],values['active_ms'],values['paused_ms'],values['status'],values['entry_ms'],values['delay_ms'],values['id']))
         else:
-            db.execute('INSERT INTO sessions(id,started_at,ended_at,active_ms,paused_ms,status,entry_ms) VALUES(:id,:started_at,:ended_at,:active_ms,:paused_ms,:status,:entry_ms)',values)
+            db.execute('INSERT INTO sessions(id,started_at,ended_at,active_ms,paused_ms,status,entry_ms,delay_ms) VALUES(:id,:started_at,:ended_at,:active_ms,:paused_ms,:status,:entry_ms,:delay_ms)',values)
     return {'saved':True,**values}

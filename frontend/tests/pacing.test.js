@@ -16,7 +16,7 @@ test('60 second sequence completes; paused time is separate',()=>{
 })
 test('a delayed renderer pauses rather than skipping breathing phases',()=>{
  const p=new Pacer();p.tick(0);p.tick(500);p.tick(8000)
- assert.equal(p.active,500);assert.equal(p.paused,true)
+ assert.equal(p.active,500);assert.equal(p.paused,true);assert.equal(p.delayMs,7500);assert.equal(p.pausedMs,0)
 })
 
 test('reload preserves a terminal unsaved outcome instead of changing it to interrupted',()=>{
