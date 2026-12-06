@@ -236,3 +236,13 @@ Support content is application-owned and US-specific; no worldwide coverage is
 claimed. Figma MCP is unavailable, so sketches remain the temporary reference.
 GitHub publication, assessed commits, clean-copy verification, remaining browser
 edge-case observations, recordings, and submission remain outstanding.
+
+## Timing fields
+
+New session records store `entry_ms` separately from `active_ms` and `paused_ms`.
+Entry/setup starts when the entry view is initialized (or returned to) and ends
+when Start is selected; it includes optional reading, choices, or conversation.
+It excludes server process startup and installation. Finish → Timing details
+shows entry and pauses without adding them to the guided sequence. Historical
+sessions recorded before instrumentation have a null entry_ms, not a fabricated
+zero. These measurements describe software runs, not typical human task time.

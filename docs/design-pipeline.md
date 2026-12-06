@@ -279,3 +279,7 @@ seconds pauses the sequence instead of skipping unshown instructions. This is
 a conservative software behavior, not a judgment about the user. Live model
 wording remains probabilistic; source-id validation does not establish that
 all words are factually grounded or medically appropriate.
+
+New sessions also store nullable entry_ms. It measures entry initialization or
+return through selecting Start, separately from the active skill. Historical
+rows remain null. Optional finish-screen details display the separate times.

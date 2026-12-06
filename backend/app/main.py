@@ -29,6 +29,7 @@ class Session(Strict):
     id:UUID
     started_at:str
     ended_at:str|None=None
+    entry_ms:int|None=Field(default=None,ge=0)
     active_ms:int=Field(ge=0,le=120000)
     paused_ms:int=Field(ge=0)
     status:Literal['running','completed','stopped','interrupted']

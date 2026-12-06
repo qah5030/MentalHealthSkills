@@ -8,7 +8,7 @@ const phase=ref('in'),seconds=ref(4),round=ref(1),active=ref(0),paused=ref(false
 const saveStatus=ref(''),saveError=ref(''),session=ref(null),sessions=ref([]),historyError=ref(''),messages=ref([]),requests=ref([])
 const question=ref(''),mode=ref('mock'),sending=ref(false),chatError=ref(''),cid=ref(localStorage.getItem('skills-conversation')||''),chatResult=ref(null)
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');const reduced=ref(reduceMotion.matches)
-let navigationVersion=0;
+let navigationVersion=0,entryBegan=performance.now();
 let pacer=null,frame=0,chain=Promise.resolve(),lastStoredSecond=-1,retryMessage=null
 const error=ref('')
 const animate= computed(()=>motion.value&&!reduced.value)
@@ -18,8 +18,8 @@ function sourcesFor(msg){return requests.value.find(r=>r.id===msg.request_id)?.c
 function scopeFor(msg){return requests.value.find(r=>r.id===msg.request_id)?.trace?.scope||''}
 function date(t){return t?new Date(t).toLocaleString():'—'}
 function focusHeading(){nextTick(()=>document.querySelector('main h1')?.focus())}
-function navigate(to){navigationVersion++;screen.value=to;error.value='';focusHeading();if(to==='history')loadHistory();if(to==='chat')loadMessages()}
-function record(status){return {id:session.value.id,started_at:session.value.started_at,ended_at:status==='running'?null:new Date().toISOString(),active_ms:Math.round(pacer.active),paused_ms:Math.round(pacer.pausedMs),status}}
+function navigate(to){navigationVersion++;screen.value=to;if(to==='home')entryBegan=performance.now();error.value='';focusHeading();if(to==='history')loadHistory();if(to==='chat')loadMessages()}
+function record(status){return {id:session.value.id,entry_ms:session.value.entry_ms??null,started_at:session.value.started_at,ended_at:status==='running'?null:new Date().toISOString(),active_ms:Math.round(pacer.active),paused_ms:Math.round(pacer.pausedMs),status}}
 function storeRecovery(){if(session.value&&pacer)localStorage.setItem('skills-running',JSON.stringify(record('running')))}
 function save(payload){
  saveStatus.value='Saving…';saveError.value=''
@@ -38,7 +38,7 @@ function loop(now){
  frame=requestAnimationFrame(loop)
 }
 function start(){
- navigationVersion++;cancelAnimationFrame(frame);pacer=new Pacer();pacer.tick(performance.now());session.value={id:crypto.randomUUID(),started_at:new Date().toISOString()}
+ navigationVersion++;cancelAnimationFrame(frame);pacer=new Pacer();pacer.tick(performance.now());session.value={id:crypto.randomUUID(),entry_ms:Math.round(performance.now()-entryBegan),started_at:new Date().toISOString()}
  active.value=0;paused.value=false;phase.value='in';seconds.value=4;round.value=1;lastStoredSecond=-1
  screen.value='exercise';saveError.value='';storeRecovery();save(record('running'));focusHeading();frame=requestAnimationFrame(loop)
 }
@@ -46,7 +46,7 @@ function togglePause(){if(paused.value)pacer.resume(performance.now());else pace
 function finish(status){
  if(!pacer)return
  cancelAnimationFrame(frame);pacer.tick(performance.now());active.value=pacer.active;pacer.done=true
- const payload=record(status);session.value={...payload};screen.value='finish';paused.value=false;save(payload);focusHeading()
+ const payload=record(status);session.value={...payload};screen.value='finish';entryBegan=performance.now();paused.value=false;save(payload);focusHeading()
 }
 function openSupport(){
  if(screen.value==='exercise'&&!paused.value){pacer.pause(performance.now());paused.value=true;storeRecovery()}
@@ -138,7 +138,7 @@ onUnmounted(()=>{cancelAnimationFrame(frame);document.removeEventListener('visib
  <section v-else-if="screen==='finish'" class="narrow finish">
   <div class="eyebrow">{{session.status==='completed'?'SIX ROUNDS':'YOUR CHOICE'}}</div>
   <h1 tabindex="-1">{{session.status==='completed'?'Sequence finished.':'You stopped.'}}</h1>
-  <p class="lead">{{(active/1000).toFixed(1)}} seconds active.</p><p class="muted">You can stay here, return, or start another round.</p>
+  <p class="lead">{{(active/1000).toFixed(1)}} seconds active.</p><details v-if="session.entry_ms!=null"><summary>Timing details</summary><p class="muted">Entry/setup: {{(session.entry_ms/1000).toFixed(1)}} seconds, outside the exercise. Includes optional reading and choices.</p><p class="muted">Chosen pauses: {{(session.paused_ms/1000).toFixed(1)}} seconds, outside active time.</p></details><p class="muted">You can stay here, return, or start another round.</p>
   <p role="status" :class="{'error':saveError}">{{saveStatus}}</p><p v-if="saveError" class="error">{{saveError}} <button class="text-button" @click="retrySave">Retry save</button></p>
   <div class="row"><button class="primary" @click="navigate('home')">Return to start</button><button class="secondary" @click="start">Repeat</button></div><button class="text-button" @click="navigate('history')">View local history →</button>
  </section>

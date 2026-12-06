@@ -75,4 +75,8 @@ class Core(unittest.TestCase):
   rows=p.retrieve(p.COMPLETED_QUERY)
   self.assertEqual([r['id'] for r in rows],[str(completed.id)])
   with self.assertRaises(p.ProviderError):p.retrieve(p.QUERY.replace('LIMIT 5','LIMIT 1'))
+ def test_entry_time_is_separate_and_persists(self):
+  session=self.session();session.entry_ms=3500;c.save_session(session)
+  row=m.rows('SELECT entry_ms,active_ms FROM sessions')[0]
+  self.assertEqual(row,{'entry_ms':3500,'active_ms':20000})
 if __name__=='__main__':unittest.main()

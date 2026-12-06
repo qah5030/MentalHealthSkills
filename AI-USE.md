@@ -66,3 +66,9 @@ query choice with completed-session retrieval, recorded scope, and verified the
 same question in a regression test, twice live, and in the browser. Eighteen
 provider calls were reserved in this evaluation. See docs/verification.md for
 the actual wording, limitations, and retained evidence.
+
+2026-12-05 follow-up: user approved creating private qah5030/MentalHealthSkills
+and requested separate deliverables for all three parts. The agent created and
+pushed the repository, verified an isolated clone with fresh dependencies and
+a fresh database, and added separate entry/setup timing with a persistence test.
+No student recording or Canvas submission is represented as completed.
