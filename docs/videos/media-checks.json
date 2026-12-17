@@ -1,0 +1,14 @@
+[
+  {
+    "file": "part-3.3-process-screencast.mp4",
+    "duration": "00:01:35.24",
+    "audio": "AAC synthesized narration",
+    "decode_check": "passed"
+  },
+  {
+    "file": "part-3.3-application-demo.mp4",
+    "duration": "00:02:58.09",
+    "audio": "AAC synthesized narration",
+    "decode_check": "passed"
+  }
+]

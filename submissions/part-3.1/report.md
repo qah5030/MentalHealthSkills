@@ -1,6 +1,6 @@
 # Assignment 3.1 — Research and Design
 
-Repository: [https://github.com/qah5030/MentalHealthSkills](https://github.com/qah5030/MentalHealthSkills) (private)
+Repository: [https://github.com/qah5030/MentalHealthSkills](https://github.com/qah5030/MentalHealthSkills) (public for grader access)
 
 Assessed code commit: [995ebf603f20032e949794852df92722c71576d2](https://github.com/qah5030/MentalHealthSkills/commit/995ebf603f20032e949794852df92722c71576d2)
 
@@ -45,3 +45,5 @@ variation, and how well these choices work beyond fictional software tests.
 The later prototype and evaluation do not establish clinical effectiveness.
 AI assisted the design, code, documents and checks; the disclosure identifies
 that role. No Part 3.1-specific recording is claimed or required by the overview.
+
+Current public repository refresh: final demonstration and process evidence are linked in the [Part 3.3 report](https://github.com/qah5030/MentalHealthSkills/blob/assignment3-prototype/submissions/part-3.3/report.md). Earlier milestone evidence remains identified by its original assessed commit.

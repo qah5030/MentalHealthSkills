@@ -1,6 +1,6 @@
 # Assignment 3.2 — Working Application and Safety
 
-Repository: [https://github.com/qah5030/MentalHealthSkills](https://github.com/qah5030/MentalHealthSkills) (private)
+Repository: [https://github.com/qah5030/MentalHealthSkills](https://github.com/qah5030/MentalHealthSkills) (public for grader access)
 
 Assessed code commit: [995ebf603f20032e949794852df92722c71576d2](https://github.com/qah5030/MentalHealthSkills/commit/995ebf603f20032e949794852df92722c71576d2)
 
@@ -50,3 +50,5 @@ The final code passed 17 backend tests and five frontend tests, a production
 build, and fresh-database HTTP checks. Limitations include single-user local
 scope, recent-record retrieval limits, incomplete screen-reader/OS-sleep testing,
 and probabilistic model wording. No real distressed person was involved.
+
+Current public repository refresh: final demonstration and process evidence are linked in the [Part 3.3 report](https://github.com/qah5030/MentalHealthSkills/blob/assignment3-prototype/submissions/part-3.3/report.md). Earlier milestone evidence remains identified by its original assessed commit.
