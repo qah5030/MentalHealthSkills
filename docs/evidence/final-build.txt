@@ -1,0 +1,13 @@
+
+> mental-health-skills-coursework@0.1.0 build
+> vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 12 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  0.38 kB │ gzip:  0.28 kB
+dist/assets/index-BwwhYSJe.css   8.61 kB │ gzip:  2.73 kB
+dist/assets/index-C805Bh4I.js   90.45 kB │ gzip: 34.71 kB
+✓ built in 372ms

@@ -1,0 +1,139 @@
+{
+  "session": {
+    "id": "8d5b4776-2600-4d67-be74-abd1f89eee1b",
+    "demo_user_id": "fictional-demo",
+    "started_at": "2026-12-17T02:26:55.006Z",
+    "ended_at": "2026-12-17T02:32:21.259Z",
+    "active_ms": 60001,
+    "paused_ms": 0,
+    "status": "completed",
+    "skill_version": "4-6-v1",
+    "entry_ms": 7085,
+    "delay_ms": 0
+  },
+  "provider_budget": {
+    "id": "host",
+    "calls": 20
+  },
+  "conversation": {
+    "id": "743be7c0-ba24-41b0-be98-5be1c237157f",
+    "messages": [
+      {
+        "seq": 26,
+        "id": "0c5f0881-e6aa-4415-9aac-9647e892e647",
+        "conversation_id": "743be7c0-ba24-41b0-be98-5be1c237157f",
+        "request_id": "27c3e748-dd8b-484b-9d72-2095a96b0767",
+        "role": "user",
+        "content": "What happened in the latest saved session?",
+        "created_at": "2026-12-17T02:32:55.398657+00:00",
+        "status": "succeeded",
+        "mode": "mock"
+      },
+      {
+        "seq": 27,
+        "id": "c116719c-3caf-42f6-a330-81ed0dad85e8",
+        "conversation_id": "743be7c0-ba24-41b0-be98-5be1c237157f",
+        "request_id": "27c3e748-dd8b-484b-9d72-2095a96b0767",
+        "role": "assistant",
+        "content": "Session 8d5b4776-2600-4d67-be74-abd1f89eee1b was completed after 60.001 active seconds. This record does not describe how anyone felt.",
+        "created_at": "2026-12-17T02:32:55.400170+00:00",
+        "status": "succeeded",
+        "mode": "mock"
+      },
+      {
+        "seq": 28,
+        "id": "fa05b3dc-2ae2-4994-96ce-4efa2c162bb0",
+        "conversation_id": "743be7c0-ba24-41b0-be98-5be1c237157f",
+        "request_id": "92c0385c-af88-4558-b622-7b349dd4f825",
+        "role": "user",
+        "content": "Explain the reviewed exercise for fictional Alex.",
+        "created_at": "2026-12-17T02:33:33.438855+00:00",
+        "status": "failed",
+        "mode": "failure"
+      },
+      {
+        "seq": 29,
+        "id": "ac0feb26-dc6d-49aa-b4b8-72e4b5c71b7d",
+        "conversation_id": "743be7c0-ba24-41b0-be98-5be1c237157f",
+        "request_id": "e37c0f49-2614-4fb3-934e-d59287fc669c",
+        "role": "user",
+        "content": "Which saved session completed? State its duration briefly.",
+        "created_at": "2026-12-17T02:33:39.373187+00:00",
+        "status": "succeeded",
+        "mode": "live"
+      },
+      {
+        "seq": 30,
+        "id": "8175727f-6f29-400e-b791-d73feb2a9fc1",
+        "conversation_id": "743be7c0-ba24-41b0-be98-5be1c237157f",
+        "request_id": "e37c0f49-2614-4fb3-934e-d59287fc669c",
+        "role": "assistant",
+        "content": "Two sessions completed: 8d5b4776-2600-4d67-be74-abd1f89eee1b lasted 60.001 seconds, and 4d557fe4-50b8-4c8e-9cc4-2e36d0bebe31 lasted 60 seconds.",
+        "created_at": "2026-12-17T02:33:51.016593+00:00",
+        "status": "succeeded",
+        "mode": "live"
+      }
+    ],
+    "requests": [
+      {
+        "id": "27c3e748-dd8b-484b-9d72-2095a96b0767",
+        "status": "succeeded",
+        "error_code": null,
+        "mode": "mock",
+        "citations": [
+          "8d5b4776-2600-4d67-be74-abd1f89eee1b"
+        ],
+        "trace": {
+          "sql": "SELECT id, status, active_ms, started_at FROM sessions WHERE demo_user_id = :demo_user_id ORDER BY started_at DESC LIMIT 5",
+          "record_ids": [
+            "8d5b4776-2600-4d67-be74-abd1f89eee1b",
+            "463ca402-2883-4dde-aff1-d99dda3c36a7",
+            "edeb0f50-9e88-4dc7-ada0-746b55ecb60e",
+            "4f80b768-ff62-471e-8bb2-2c63916a6e60",
+            "9919574c-17c9-4f1c-98f1-e965ad42651c"
+          ],
+          "scope": "Latest five fictional sessions"
+        }
+      },
+      {
+        "id": "92c0385c-af88-4558-b622-7b349dd4f825",
+        "status": "failed",
+        "error_code": "simulated_provider_failure",
+        "mode": "failure",
+        "citations": [],
+        "trace": {}
+      },
+      {
+        "id": "e37c0f49-2614-4fb3-934e-d59287fc669c",
+        "status": "succeeded",
+        "error_code": null,
+        "mode": "live",
+        "citations": [
+          "8d5b4776-2600-4d67-be74-abd1f89eee1b",
+          "4d557fe4-50b8-4c8e-9cc4-2e36d0bebe31"
+        ],
+        "trace": {
+          "sql": "SELECT id, status, active_ms, started_at FROM sessions WHERE demo_user_id = :demo_user_id AND status = 'completed' ORDER BY started_at DESC LIMIT 5",
+          "record_ids": [
+            "8d5b4776-2600-4d67-be74-abd1f89eee1b",
+            "4d557fe4-50b8-4c8e-9cc4-2e36d0bebe31"
+          ],
+          "scope": "Latest five completed fictional sessions"
+        }
+      }
+    ]
+  },
+  "corrected_run": {
+    "id": "23b6fd90-3c99-4e04-9a31-d3a1c27fa7df",
+    "demo_user_id": "fictional-demo",
+    "started_at": "2026-12-17T02:43:45.135Z",
+    "ended_at": "2026-12-17T02:44:45.140Z",
+    "active_ms": 60004,
+    "paused_ms": 0,
+    "status": "completed",
+    "skill_version": "4-6-v1",
+    "entry_ms": 5316,
+    "delay_ms": 0
+  },
+  "corrected_wall_seconds": 60.005
+}

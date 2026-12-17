@@ -169,3 +169,13 @@ intended 90-second bound and are reported honestly instead of being hidden in
 voluntary pause time. Long-gap suspension remains conservative; physical display
 frames and actual OS sleep have not been comprehensively instrumented. These
 limits are part of the evaluation, not a claim that every adverse case passed.
+
+## December 16 final recording and timing revision
+
+The agent-operated browser capture includes a completed exercise, saved history, a mocked history answer, a deliberately simulated provider failure, independent support after failure, one real free-model history answer, and saved Fewer words settings surviving refresh. The final two video files are in docs/videos/. Narration is synthesized; this is not the student's own voice or in-class presentation. Static evidence scenes are held for explanation; the pacing segment uses timed browser captures, not a fabricated animation.
+
+A new failure was found: record 8d5b4776-2600-4d67-be74-abd1f89eee1b reported about 60 active seconds while saved wall timestamps spanned about 326 seconds. The UI's original interruption count was zero, so that record cannot prove an uninterrupted 60-second sequence. It is preserved in final-demo-observations.json. The cause was not conclusively established; a platform suspension can stop monotonic time. Pacer.tick now compares supplied monotonic and wall deltas, treats a large positive discrepancy as an interruption and pauses rather than skipping instructions. A deterministic clock-gap regression passes. A manual system clock adjustment could also trigger the pause; exact OS-sleep behavior remains untested.
+
+A fresh browser rerun after the change produced record 23b6fd90-3c99-4e04-9a31-d3a1c27fa7df: 60.004 active seconds, 60.005 seconds between saved start/end timestamps, zero pauses/interruption, and 5.316 seconds of entry/setup. This is an observed software run, not a promise about all devices or human completion.
+
+Current checks: 17 backend tests, 6 pure timing tests, production build. One new live fictional question completed both model stages and cited both completed records. The host budget is now 20 reserved calls total, below 50. Earlier live variation samples and the SQL-retrieval failure are still retained separately.

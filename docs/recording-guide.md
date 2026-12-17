@@ -1,6 +1,6 @@
 # Assignment 3.3 recording guide
 
-Status: guide prepared; no recording has been made or uploaded. Use fictional
+Status: final agent-operated application/demo and process walkthrough videos are in docs/videos, with synthesized narration. The separate personal in-class presentation is not claimed. Use fictional
 scenarios only. Keep backend/.env, terminals that could print credentials, and
 unrelated browser tabs out of the capture. The app stays on localhost; a private
 course recording is evidence, not a deployed support service.

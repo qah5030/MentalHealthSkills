@@ -79,3 +79,5 @@ tests and clean-copy build/HTTP checks. Reports, evidence grouping and recording
 guide were agent-prepared. Recordings and the student's explanation/review are
 not represented as completed. No suitable writing references were returned by
 the connected writing-style search, so reports use plain, direct prose.
+
+December 16, 2026: Codex revisited Canvas requirements, operated the app with fictional scenarios, captured the demo/process videos, generated synthesized narration with macOS say, and assembled recordings with FFmpeg. It added a wall-clock discrepancy guard and regression test after the new recording exposed inconsistent timing. One new live OpenRouter question reserved two calls (host total20). This is agent-created evidence, not a student performance. No real distressed users, clinical evaluation, secret files, or deployment as a support service are involved.

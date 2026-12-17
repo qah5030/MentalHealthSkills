@@ -7,10 +7,17 @@ export function cueAt(ms){
   return {phase:within<4000?'in':'out',seconds:Math.ceil(((within<4000?4000:10000)-within)/1000),round:Math.floor(elapsed/10000)+1}
 }
 export class Pacer{
-  constructor(){this.active=0;this.pausedMs=0;this.delayMs=0;this.paused=false;this.done=false;this.last=null}
-  tick(now){
-    if(this.last===null){this.last=now;return}
-    const delta=Math.max(0,now-this.last);this.last=now
+  constructor(){this.active=0;this.pausedMs=0;this.delayMs=0;this.paused=false;this.done=false;this.last=null;this.wallLast=null}
+  tick(now,wallNow=null){
+    if(this.last===null){this.last=now;this.wallLast=wallNow;return}
+    let delta=Math.max(0,now-this.last);this.last=now
+    // performance.now may stop across system suspension on some platforms.
+    // Treat a large wall-clock discrepancy as interruption, never as observed pacing.
+    if(wallNow!==null&&this.wallLast!==null){
+      const wallDelta=Math.max(0,wallNow-this.wallLast)
+      if(wallDelta-delta>1500)delta=wallDelta
+    }
+    this.wallLast=wallNow
     if(this.done)return
     if(this.paused){this.pausedMs+=delta;return}
     // A sleeping/throttled renderer must not skip unseen breathing instructions.
@@ -18,8 +25,8 @@ export class Pacer{
     this.active+=delta
     if(this.active>=TOTAL_MS){this.done=true}
   }
-  pause(now){this.tick(now);this.paused=true}
-  resume(now){this.tick(now);this.paused=false}
+  pause(now,wallNow=null){this.tick(now,wallNow);this.paused=true}
+  resume(now,wallNow=null){this.tick(now,wallNow);this.paused=false}
 }
 
 // Prefer a finished-but-unsaved record over the older running checkpoint.

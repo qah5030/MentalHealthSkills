@@ -33,3 +33,9 @@ test('optional ring expands for four seconds then contracts for six without phas
  assert.ok(ringScaleAt(5000)>ringScaleAt(6000))
  assert.ok(Math.abs(ringScaleAt(9999)-0.72)<0.0001)
 })
+
+// Regression: monotonic time can undercount a system suspension.
+test('wall-clock suspension is interruption rather than unseen exercise time',()=>{
+ const p=new Pacer();p.tick(100,10000);p.tick(200,10010);p.tick(300,20000)
+ assert.equal(p.paused,true);assert.equal(p.active,100);assert.equal(p.delayMs,9990)
+})

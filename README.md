@@ -2,7 +2,7 @@
 
 IST 402 — Assignment 3 · Research, implementation, and evaluation
 
-Repository: https://github.com/qah5030/MentalHealthSkills (private).
+Repository: https://github.com/qah5030/MentalHealthSkills (public for grading).
 
 ## Purpose
 
@@ -24,7 +24,7 @@ crisis information, SQLite sessions/messages, saved display preferences,
 conversation/history views, deterministic mock replies, a failure simulation,
 and a bounded OpenRouter adapter. Live mode is configured locally and has passed a small fictional-data check;
 repeatable tests still default to mock mode.
-This is not a finished Assignment 3 submission. See docs/verification.md.
+The final application and process recordings are in docs/videos; see docs/verification.md for exactly what was checked and its limits.
 
 ## Approved design guidelines
 
@@ -235,8 +235,7 @@ variation evaluation; id validation alone does not prove semantic grounding.
 Support content is application-owned and US-specific; no worldwide coverage is
 claimed. Figma MCP is unavailable, so sketches remain the temporary reference.
 GitHub publication and clean-copy verification are complete. The separate reports
-identify assessed source and evidence. Student recordings, instructor access,
-and Canvas submission remain outstanding; evaluation limits are documented.
+identify assessed source and evidence. Agent-operated recordings with synthesized narration are provided. Personal presentation and Canvas submission remain user actions; evaluation limits are documented.
 
 ## Timing fields
 
@@ -258,8 +257,8 @@ as such; the normal uninterrupted run remains approximately 60 seconds.
 
 - submissions/part-3.1/report.md — research and design.
 - submissions/part-3.2/report.md — working app and safety evidence.
-- submissions/part-3.3/report.md — integration/evaluation; recording links pending.
+- submissions/part-3.3/report.md — integration/evaluation with finished demo and process links.
 
 Each Canvas upload is the corresponding report.md. The source ZIPs are supporting
 artifacts, not substitutes for the report file. See docs/recording-guide.md for
-the remaining Part 3.3 video work.
+the recording provenance and personal presentation preparation.

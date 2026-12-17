@@ -30,7 +30,7 @@ function save(payload){
 async function retrySave(){const p=localStorage.getItem('skills-unsaved');if(p){await save(JSON.parse(p));if(!saveError.value)localStorage.removeItem('skills-unsaved')}}
 function loop(now){
  if(!pacer||pacer.done)return
- pacer.tick(now);active.value=pacer.active;paused.value=pacer.paused
+ pacer.tick(now,Date.now());active.value=pacer.active;paused.value=pacer.paused
  const c=cueAt(pacer.active);phase.value=c.phase;seconds.value=c.seconds;round.value=c.round
  const second=Math.floor(pacer.active/1000)
  if(second!==lastStoredSecond){lastStoredSecond=second;storeRecovery()}
@@ -38,18 +38,18 @@ function loop(now){
  frame=requestAnimationFrame(loop)
 }
 function start(){
- navigationVersion++;cancelAnimationFrame(frame);pacer=new Pacer();pacer.tick(performance.now());session.value={id:crypto.randomUUID(),entry_ms:Math.round(performance.now()-entryBegan),started_at:new Date().toISOString()}
+ navigationVersion++;cancelAnimationFrame(frame);pacer=new Pacer();pacer.tick(performance.now(),Date.now());session.value={id:crypto.randomUUID(),entry_ms:Math.round(performance.now()-entryBegan),started_at:new Date().toISOString()}
  active.value=0;paused.value=false;phase.value='in';seconds.value=4;round.value=1;lastStoredSecond=-1
  screen.value='exercise';saveError.value='';storeRecovery();save(record('running'));focusHeading();frame=requestAnimationFrame(loop)
 }
-function togglePause(){if(paused.value)pacer.resume(performance.now());else pacer.pause(performance.now());paused.value=pacer.paused;storeRecovery()}
+function togglePause(){if(paused.value)pacer.resume(performance.now(),Date.now());else pacer.pause(performance.now(),Date.now());paused.value=pacer.paused;storeRecovery()}
 function finish(status){
  if(!pacer)return
- cancelAnimationFrame(frame);pacer.tick(performance.now());active.value=pacer.active;pacer.done=true
+ cancelAnimationFrame(frame);pacer.tick(performance.now(),Date.now());active.value=pacer.active;pacer.done=true
  const payload=record(status);session.value={...payload};screen.value='finish';entryBegan=performance.now();paused.value=false;save(payload);focusHeading()
 }
 function openSupport(){
- if(screen.value==='exercise'&&!paused.value){pacer.pause(performance.now());paused.value=true;storeRecovery()}
+ if(screen.value==='exercise'&&!paused.value){pacer.pause(performance.now(),Date.now());paused.value=true;storeRecovery()}
  support.value=true;nextTick(()=>document.getElementById('support-title')?.focus())
 }
 function closeSupport(){support.value=false;focusHeading()}
@@ -60,7 +60,7 @@ function supportKeys(e){
  if(e.shiftKey&&(document.activeElement===first||document.activeElement.id==='support-title')){e.preventDefault();last.focus()}
  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
 }
-function visibility(){if(document.hidden&&screen.value==='exercise'&&pacer){pacer.pause(performance.now());paused.value=true;storeRecovery()}}
+function visibility(){if(document.hidden&&screen.value==='exercise'&&pacer){pacer.pause(performance.now(),Date.now());paused.value=true;storeRecovery()}}
 async function savePreferences(){
  try{
  if(remember.value){await api('/preferences',{method:'PATCH',body:JSON.stringify({fewer_words:fewer.value,motion_enabled:motion.value})});settingsNote.value='Using your saved display settings.'}

@@ -26,3 +26,5 @@ copies and ZIPs are under Codex comp/outputs/assignment-3. Part 3.3 needs finish
 video links; use docs/recording-guide.md. Instructor access to the private repo
 must be confirmed using the instructor's verified GitHub identity. Do not invent
 one or silently change visibility. No editable Figma capture is claimed.
+
+December 16 refresh: repository made public by explicit user request. Added final application and process MP4 evidence with synthesized narration. New clock-gap discrepancy preserved and corrected with wall-time comparison; fresh run60.005 wall seconds and6timingtests passed.17 backendtests/build passed. Hostreserved20calls. Reports refreshed after source commit. No Canvas submission or personal live presentation claimed.
